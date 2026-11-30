@@ -1,0 +1,23 @@
+.App {
+  font-family: sans-serif;
+  text-align: center;
+}
+
+.display-weather li {
+  list-style: none;
+  text-align: center;
+}
+
+.textbox {
+  max-width: 200px;
+  box-shadow: 2px 2px 2px 1px rgb(0 0 0 / 20%);
+  border: 1px solid grey;
+  padding: 5px 10px;
+  border-radius: 7px;
+}
+
+.button {
+  padding: 5px 10px;
+  border-radius: 7px;
+  margin: 5px;
+}
