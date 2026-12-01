@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import "./styles.css";
 
 export default function SearchWeather() {
   const [city, setCity] = useState("");
@@ -27,6 +28,7 @@ export default function SearchWeather() {
     axios.get(apiUrl).then(showWeather);
 
     setMessage(`Searching for ${city}..`);
+
   }
 
   function updateCity(event) {
@@ -68,4 +70,35 @@ export default function SearchWeather() {
   } else {
     return form;
   }
+
+  function formatDate(currentdaytime) {
+let days = ["Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+];
+let day = days[currentdaytime.getDay()];
+
+let months = ["January", "February", "March", "April", "May","June", "July", "August", "September", "October", "November", "December"];
+let month = months[currentdaytime.getMonth()];
+
+let date = currentdaytime.getDate();
+let hours = currentdaytime.getHours();
+let minutes = currentdaytime.getMinutes();
+
+if (hours <10) {
+    `0${hours}`;
+}
+
+if (minutes <10) {
+    `0${minutes}`;
+}
+let time = `${hours}:${minutes}`;
+
+return `${day} ${date} ${month}, ${time}`;
+}
+
 }

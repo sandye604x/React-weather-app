@@ -1,6 +1,11 @@
 .App {
-  font-family: sans-serif;
-  text-align: center;
+  body {
+  background-color:#f9f7fe;
+  font-family: "Valley Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-size:smaller;
 }
 
 .display-weather li {
@@ -20,4 +25,42 @@
   padding: 5px 10px;
   border-radius: 7px;
   margin: 5px;
+}
+
+.weather-header {
+  margin-bottom: 18px;
+}
+
+.weather-header nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.city-link {
+  background: none;
+  border: none;
+  color: #0066cc;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.city-link:hover {
+  text-decoration: underline;
+}
+
+.weather-footer {
+  margin-top: 16px;
+  font-size: 10px;
+}
+
+.weather-footer a {
+  color: #0066cc;
+  text-decoration: none;
+}
+
+.weather-footer a:hover {
+  text-decoration: underline;
+}
 }
