@@ -28,7 +28,7 @@ export default function Forecast() {
     let units = "metric";
     let apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${Key}&units=${units}`;
     axios.get(apiUrl).then(showForecast);
-}
+});
 
 //function to display the correct day for the forecast
  function formatDay(timestamp) {
