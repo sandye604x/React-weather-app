@@ -12,13 +12,13 @@ export default function Forecast() {
     
     response.data.daily.forEach (function (day,index) {
         if (index <5) {
-        forecastHTML = forecastHTML + `<div class="weather-forecast-day">
-        <div class="weather-forecast-date">${formatDay(day.time)}</div>
-        <div><img src=${day.condition.icon_url} width="50" class="weather-forecast-icon"></div>
-        <div class="weather-forecast-temperature">
-            <div class="weather-forecast-temp-max">
+        forecastHTML = forecastHTML + `<div className="weather-forecast-day">
+        <div className="weather-forecast-date">${formatDay(day.time)}</div>
+        <div><img src=${day.condition.icon_url} width="50" className="weather-forecast-icon"></div>
+        <div className="weather-forecast-temperature">
+            <div className="weather-forecast-temp-max">
             ${Math.round(day.temperature.maximum)}°</div>
-             <div class="weather-forecast-temp-min">
+             <div className="weather-forecast-temp-min">
             ${Math.round(day.temperature.minimum)}°</div>
         </div>
         </div>`;

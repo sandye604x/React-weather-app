@@ -7,17 +7,19 @@ import "./styles.css";
 function App() {
   return (
     <div className="App">
-      <h1>Weather App</h1>
+      <div className = "container">
+        <div className = "weather_container">
       
       <Header />
 
       <SearchWeather />
 
       <Forecast />
-
+      </div>
+    </div>
       <Footer />
       
-    </div>
+  </div>
 
   );
 }

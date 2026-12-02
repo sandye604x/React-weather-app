@@ -4,13 +4,13 @@ import "./styles.css";
 
 export default function SearchWeather() {
   const [city, setCity] = useState("");
-  const [message, setMessage] = useState("");
   const [weatherData, setWeatherData] = useState(null);
   const [loaded, setLoaded] = useState(false);
 
   function showWeather(response) {
     setLoaded(true);
     setWeatherData({
+      city: response.data.name,
       temperature: response.data.main.temp,
       humidity: response.data.main.humidity,
       wind: response.data.wind.speed,
@@ -27,8 +27,6 @@ export default function SearchWeather() {
 
     axios.get(apiUrl).then(showWeather);
 
-    setMessage(`Searching for ${city}..`);
-
   }
 
   function updateCity(event) {
@@ -40,32 +38,37 @@ export default function SearchWeather() {
       <form onSubmit={searchCity}>
         <input
           type="search"
-          className="textbox"
+          className="inputbox"
           placeholder="Enter a city.."
           onChange={updateCity}
         />
-        <button type="submit" className="button" value="Search">
-          Search
-        </button>
+        <button type="submit" className="search_button" value="search"> Search</button>
+        <button type="button" className="current_button" value="current">Current</button>
+         
       </form>
-      <h4>{message}</h4>
     </div>
   );
 
-  if (loaded) {
+let daytime = new Date ();
+  
+  if (loaded && weatherData) {
     return (
-      <div>
+      <div className="weather_details">
         {form}
-        <ul className="display-weather">
-          <li>Temperature: {Math.round(weatherData.temperature)}℃</li>
-          <li>Description: {weatherData.description}</li>
-          <li>Humidity: {weatherData.humidity}%</li>
-          <li>Wind: {weatherData.wind} km/h</li>
-          <li>
-            <img src={weatherData.icon} alt={weatherData.description} />
-          </li>
-        </ul>
+        <h2>{weatherData.city}</h2>
+        <h4>{formatDate(daytime)}</h4>
+        <h4>{weatherData.description}</h4>
+      
+      <div className="weather_info">
+        <div className = "weather_info_details">
+          <img src={weatherData.icon} alt={weatherData.description} />
+          <span className="temperature"><h1>{Math.round(weatherData.temperature)}</h1><h3>℃</h3></span></div>
+        
+        <div> 
+          <h4>Precipitation: {weatherData.humidity}%</h4>
+          <h4>Wind: {weatherData.wind} km/h</h4></div> 
       </div>
+    </div>
     );
   } else {
     return form;
@@ -82,23 +85,19 @@ let days = ["Sunday",
 ];
 let day = days[currentdaytime.getDay()];
 
-let months = ["January", "February", "March", "April", "May","June", "July", "August", "September", "October", "November", "December"];
-let month = months[currentdaytime.getMonth()];
-
-let date = currentdaytime.getDate();
 let hours = currentdaytime.getHours();
 let minutes = currentdaytime.getMinutes();
 
 if (hours <10) {
-    `0${hours}`;
+    hours = `0${hours}`;
 }
 
 if (minutes <10) {
-    `0${minutes}`;
+    minutes = `0${minutes}`;
 }
 let time = `${hours}:${minutes}`;
 
-return `${day} ${date} ${month}, ${time}`;
+return `${day} ${time}`;
 }
 
 }
