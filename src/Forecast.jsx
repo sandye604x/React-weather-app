@@ -24,9 +24,9 @@ export default function Forecast() {
         </div>`;
 }});
 
-    let Key = "588d7556c00b3c75c281d21ec959c09d";
+    let Key = "4932054o633942b306c5da4cf004ctf8";
     let units = "metric";
-    let apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${Key}&units=${units}`;
+    let apiUrl = `https://api.shecodes.io/weather/v1/current?query=${city}&appid=${Key}&units=${units}`;
     axios.get(apiUrl).then(showForecast);
 });
 

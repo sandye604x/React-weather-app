@@ -10,20 +10,21 @@ export default function SearchWeather() {
   function showWeather(response) {
     setLoaded(true);
     setWeatherData({
-      city: response.data.name,
-      temperature: response.data.main.temp,
-      humidity: response.data.main.humidity,
+      city: response.data.city,
+      temperature: response.data.temperature.current,
+      humidity: response.data.temperature.humidity,
       wind: response.data.wind.speed,
-      icon: `http://openweathermap.org/img/wn/${response.data.weather[0].icon}@2x.png`,
-      description: response.data.weather[0].description,
+      icon: response.data.condition.icon_url,
+      description: response.data.condition.description,
     });
   }
+
   function searchCity(event) {
     event.preventDefault();
 
-    let Key = "588d7556c00b3c75c281d21ec959c09d";
+    let Key = "4932054o633942b306c5da4cf004ctf8";
     let units = "metric";
-    let apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${Key}&units=${units}`;
+    let apiUrl = `https://api.shecodes.io/weather/v1/current?query=${city}&appid=${Key}&units=${units}`;
 
     axios.get(apiUrl).then(showWeather);
 
