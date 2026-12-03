@@ -1,7 +1,6 @@
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import SearchWeather from "./SearchWeather.jsx";
-import Forecast from "./Forecast.jsx";
 import "./styles.css";
 
 function App() {
@@ -14,7 +13,7 @@ function App() {
 
       <SearchWeather />
 
-      <Forecast />
+    
       </div>
     </div>
       <Footer />
